@@ -68,7 +68,18 @@ def estimate_chunks(
 
 def _is_retryable_error(exc: Exception) -> bool:
     msg = str(exc).upper()
-    retry_markers = ("429", "500", "502", "503", "504", "RESOURCE_EXHAUSTED", "UNAVAILABLE", "TIMEOUT")
+    retry_markers = (
+        "429",
+        "500",
+        "502",
+        "503",
+        "504",
+        "RESOURCE_EXHAUSTED",
+        "UNAVAILABLE",
+        "TIMEOUT",
+        "DISCONNECTED",
+        "RESET",
+    )
     if any(marker in msg for marker in retry_markers):
         return True
     return isinstance(exc, (TimeoutError, ConnectionError))
@@ -287,7 +298,7 @@ def ask_assistant(
     client: genai.Client,
     store_name: str,
     question: str,
-    model: str = "gemini-3.5-flash",
+    model: str = "gemini-3.5-flash-lite",
 ) -> str:
     """Query the Gemini assistant grounded on the File Search Store."""
     response = with_retry(

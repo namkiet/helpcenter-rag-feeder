@@ -41,6 +41,20 @@ def test_with_retry_recovers_from_429():
     assert calls["n"] == 3
 
 
+def test_with_retry_recovers_from_disconnect():
+    calls = {"n": 0}
+
+    def flaky():
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise RuntimeError("Server disconnected without sending a response.")
+        return "ok"
+
+    with patch("src.vector_store.time.sleep"):
+        assert with_retry(flaky, max_retries=2, base_delay=0.01) == "ok"
+    assert calls["n"] == 2
+
+
 def test_with_retry_does_not_retry_non_transient_error():
     def bad():
         raise ValueError("400 invalid argument")

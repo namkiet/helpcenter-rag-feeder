@@ -68,7 +68,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     args = build_parser().parse_args(argv)
     store_display_name = os.getenv("GEMINI_STORE_DISPLAY_NAME", "optibot-knowledge-base")
     configured_store_name = os.getenv("GEMINI_FILE_SEARCH_STORE_NAME") or None
-    model_name = os.getenv("GEMINI_MODEL", "gemini-3.5-flash")
+    model_name = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
     if args.ask:
         api_key = resolve_api_key()
