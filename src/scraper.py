@@ -1,8 +1,8 @@
 """Zendesk Help Center scraper for support.optisigns.com."""
 
-from dataclasses import dataclass
 import logging
 import re
+from dataclasses import dataclass
 from typing import Optional
 from urllib.parse import urlparse
 

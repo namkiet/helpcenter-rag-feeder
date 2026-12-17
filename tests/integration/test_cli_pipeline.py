@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
+
 import pytest
 
 import main as cli
@@ -41,7 +42,8 @@ def test_cli_dry_run_writes_markdown_and_history(tmp_path: Path):
     assert exit_code == 0
     md_files = list(out_dir.glob("*.md"))
     assert len(md_files) == 1
-    assert "Article URL: https://support.optisigns.com/hc/en-us/articles/101-how-to-add-youtube" in md_files[0].read_text(encoding="utf-8")
+    md_text = md_files[0].read_text(encoding="utf-8")
+    assert "Article URL: https://support.optisigns.com/hc/en-us/articles/101-how-to-add-youtube" in md_text
 
     history = json.loads(history_file.read_text(encoding="utf-8"))
     assert len(history) == 1

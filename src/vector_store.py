@@ -1,9 +1,9 @@
 """Gemini File Search Store client with delta sync, retry/backoff, and Q&A helper."""
 
-from dataclasses import dataclass, field
 import logging
 import random
 import time
+from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable, Optional, TypeVar
 

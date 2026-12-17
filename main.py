@@ -1,12 +1,12 @@
 """CLI entry point for OptiBot Mini-Clone scraper and Gemini File Search delta sync."""
 
 import argparse
-from datetime import datetime, timezone
 import json
 import logging
 import os
-from pathlib import Path
 import sys
+from datetime import datetime, timezone
+from pathlib import Path
 from typing import Optional
 
 from dotenv import load_dotenv

@@ -1,8 +1,8 @@
 """Clean HTML-to-Markdown conversion for scraped Zendesk articles."""
 
 import hashlib
-from pathlib import Path
 import re
+from pathlib import Path
 
 from bs4 import BeautifulSoup
 from markdownify import MarkdownConverter

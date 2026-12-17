@@ -3,6 +3,7 @@
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import MagicMock, patch
+
 import pytest
 
 from src.markdown_converter import save_markdown

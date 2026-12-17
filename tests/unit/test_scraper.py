@@ -1,6 +1,7 @@
 """Unit tests for src/scraper.py (with mocked HTTP responses)."""
 
 from unittest.mock import MagicMock, patch
+
 import pytest
 import requests
 
@@ -82,7 +83,14 @@ def test_fetch_articles_pagination_and_filtering():
 def test_fetch_articles_respects_limit():
     page = {
         "articles": [
-            {"id": i, "title": f"Art {i}", "html_url": f"https://example.com/{i}", "updated_at": "2026-01-01", "draft": False, "body": "<p>x</p>"}
+            {
+                "id": i,
+                "title": f"Art {i}",
+                "html_url": f"https://example.com/{i}",
+                "updated_at": "2026-01-01",
+                "draft": False,
+                "body": "<p>x</p>",
+            }
             for i in range(1, 6)
         ],
         "next_page": "https://example.com/page2",
