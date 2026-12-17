@@ -13,7 +13,7 @@
 | Build URL/title slugs safely | `unit/test_scraper.py` | `scraper` | ⚪ | ⚪ | ⚪ | ⚪ |
 | Paginate, filter drafts, respect limit & HTTP errors | `unit/test_scraper.py` | `scraper` | ⚪ | 🟡 | ⚪ | ⚪ |
 | Clean HTML to Markdown, preserve links/code, hash | `unit/test_markdown_converter.py` | `markdown_converter` | 🟢 | ⚪ | ⚪ | ⚪ |
-| Estimate chunk count & retry 429/backoff | `unit/test_vector_store.py` | `vector_store` | ⚪ | ⚪ | 🟡 | ⚪ |
+| Estimate chunk count & retry 429/disconnect backoff | `unit/test_vector_store.py` | `vector_store` | ⚪ | ⚪ | 🟡 | ⚪ |
 | Reuse store, delta sync (`add`/`update`/`skip`/`fail`), `--ask` | `unit/test_vector_store.py` | `vector_store` | 🟢 | ⚪ | 🟡 | 🟡 |
 | CLI `--dry-run` writes `.md` files & `history.json` | `integration/test_cli_pipeline.py` | `Full (dry-run)` | 🟢 | 🟡 | ⚪ | ⚪ |
 | CLI exits `1` when `GEMINI_API_KEY` is missing | `integration/test_cli_pipeline.py` | `cli` | ⚪ | ⚪ | ⚪ | ⚪ |
@@ -24,7 +24,7 @@
 ## Running Tests
 
 ```bash
-# Run all offline unit + integration tests (16 tests)
+# Run all offline unit + integration tests (17 tests)
 pytest -v -m "not e2e"
 
 # Run live E2E tests against Zendesk + Gemini APIs (requires GEMINI_API_KEY)

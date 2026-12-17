@@ -37,9 +37,14 @@ Automated pipeline that scrapes Zendesk Help Center articles, normalizes them in
   ```bash
   python main.py --ask "How do I add a YouTube video?"
   ```
+- **Run with Docker:**
+  ```bash
+  docker build -t helpcenter-rag-feeder .
+  docker run --rm -e GEMINI_API_KEY=your_gemini_api_key helpcenter-rag-feeder main.py
+  ```
 - **Run unit tests:**
   ```bash
-  pytest -v
+  pytest -v -m "not e2e"
   ```
 
 ## Chunking Strategy
@@ -48,7 +53,7 @@ Each scraped article is saved as `<slug>.md` with a metadata header (`Title`, `A
 
 ## Daily Job Logs
 
-- **Cloud Job Logs:** `[TODO: Add public link to daily job logs after deployment]`
+- **Cloud Job Logs:** [GitHub Actions — Daily Helpcenter RAG Sync](https://github.com/namkiet/helpcenter-rag-feeder/actions/workflows/daily-sync.yml) (runs daily at `02:00 UTC` via Docker and uploads `data/history.json` as an artifact).
 - Local run history is recorded in `data/history.json`.
 
 ## Assistant Screenshot

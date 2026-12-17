@@ -25,3 +25,11 @@ This document captures the technical and architectural decisions agreed upon bef
 ## 6. CLI Architecture & Testing
 - **Decision:** Build `main.py` as a single-run CLI batch job (`runs once and exits 0`) supporting `--limit`, `--scrape-only`, `--dry-run`, and `--ask`, alongside a `pytest` unit test suite.
 - **Rationale:** Matches the daily cron/Docker execution model (`runs once and exits 0`) and covers the bonus unit testing criteria.
+
+## 7. Daily Scheduler: GitHub Actions
+- **Decision:** Run the Docker image once per day (`cron: 0 2 * * *`) via GitHub Actions, with `GEMINI_API_KEY` in repo Secrets.
+- **Rationale:** Free, no extra infrastructure, and run logs are public at the repo's Actions tab (required deliverable). Trade-offs: cron may start late under load, and GitHub pauses scheduled workflows after 60 days without repo activity.
+
+## 8. Q&A Model
+- **Decision:** Default `--ask` model is `gemini-3.5-flash-lite` (override via `GEMINI_MODEL`).
+- **Rationale:** `gemini-3.5-flash` took ~1.5–2+ minutes per File Search query; `flash-lite` answers in ~4.5s with correct citations. `gemini-2.5-flash` is unavailable to new users.

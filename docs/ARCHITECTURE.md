@@ -20,6 +20,8 @@ flowchart LR
 - `src/scraper.py`: Paginates the Zendesk Help Center API, filters out drafts and empty bodies, and builds `Article` records with collision-free `<id>-<slug>` identifiers.
 - `src/markdown_converter.py`: Strips navigation/script/ad elements via BeautifulSoup, converts HTML to Markdown via `markdownify`, prepends citation metadata (`Article URL:`), and computes SHA-256 `content_hash`.
 - `src/vector_store.py`: Manages Gemini File Search Store operations (`get_or_create_store`, `list_existing_documents`, `sync_articles_to_store`, `ask_assistant`), retry/exponential backoff, and chunk estimation.
+- `Dockerfile`: `python:3.12-slim` image (`ENTRYPOINT ["python"]`, `CMD ["main.py"]`) so `docker run -e GEMINI_API_KEY=... <image> main.py` runs once and exits `0`.
+- `.github/workflows/daily-sync.yml`: Daily (`02:00 UTC`) GitHub Actions job that builds the image, runs the delta sync, and uploads `data/history.json` as an artifact (public run logs).
 - `tests/`:
   - `tests/unit/`: Isolated unit tests per component (`test_scraper.py`, `test_markdown_converter.py`, `test_vector_store.py`) with mocked external APIs.
   - `tests/integration/`: Multi-module CLI pipeline tests (`test_cli_pipeline.py`) with mocked HTTP/Gemini services.
