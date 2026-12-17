@@ -1,0 +1,36 @@
+name: Daily Helpcenter RAG Sync
+
+on:
+  schedule:
+    - cron: "0 2 * * *" # Runs once daily at 02:00 UTC
+  workflow_dispatch:
+
+jobs:
+  daily-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t helpcenter-rag-feeder .
+
+      - name: Run daily scraper and delta sync
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_FILE_SEARCH_STORE_NAME: ${{ secrets.GEMINI_FILE_SEARCH_STORE_NAME }}
+        run: |
+          mkdir -p "${{ github.workspace }}/data"
+          docker run --rm \
+            -e GEMINI_API_KEY \
+            -e GEMINI_FILE_SEARCH_STORE_NAME \
+            -v "${{ github.workspace }}/data:/app/data" \
+            helpcenter-rag-feeder main.py
+
+      - name: Upload run history artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-history
+          path: data/history.json
+          if-no-files-found: ignore
