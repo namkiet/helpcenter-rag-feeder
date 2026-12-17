@@ -18,7 +18,7 @@ Automated pipeline that scrapes Zendesk Help Center articles, normalizes them in
    ```
 3. Configure environment variables:
    ```bash
-   cp .env.example .env
+   cp .env.sample .env
    ```
    Set `GEMINI_API_KEY` in `.env`.
 
@@ -58,4 +58,6 @@ Each scraped article is saved as `<slug>.md` with a metadata header (`Title`, `A
 
 ## Assistant Screenshot
 
-`[TODO: Add screenshot of assistant answering a sample question with cited Article URLs]`
+Query: `python main.py --ask "How do I add a YouTube video?"`
+
+![OptiBot Assistant answering "How do I add a YouTube video?" with cited Article URL](docs/assistant-screenshot.png)

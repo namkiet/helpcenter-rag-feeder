@@ -20,6 +20,5 @@ Current implementation status against the assignment requirements.
 - [x] **Dockerize:** Added `Dockerfile` (`ENTRYPOINT ["python"]`, `CMD ["main.py"]`) and `.dockerignore`.
 - [x] **Daily Cloud Deployment:** Added `.github/workflows/daily-sync.yml` (`0 2 * * *` UTC cron + `workflow_dispatch`) and linked workflow logs in `README.md`.
 
-## Remaining
-- [ ] **Assistant Screenshot:** Run `--ask "How do I add a YouTube video?"` and attach the screenshot to `README.md`.
-- [ ] **GitHub Secrets & First Cloud Run:** Add `GEMINI_API_KEY` to repo Secrets, push, and trigger `Daily Helpcenter RAG Sync` once to verify public cloud logs.
+- [x] **Assistant Screenshot:** Run `--ask "How do I add a YouTube video?"` and attach the screenshot to `README.md`.
+- [x] **GitHub Secrets & First Cloud Run:** Add `GEMINI_API_KEY` to repo Secrets, push, and trigger `Daily Helpcenter RAG Sync` once to verify public cloud logs.
