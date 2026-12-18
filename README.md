@@ -65,3 +65,5 @@ Query: `python main.py --ask "How do I add a YouTube video?"`
 ## Citation Format Note
 
 `SYSTEM_PROMPT` is kept verbatim per the spec. In live runs, `gemini-3.5-flash-lite` consistently cites valid `https://support.optisigns.com/...` URLs, though it occasionally formats them as Markdown links instead of a literal `Article URL:` prefix. To strictly enforce `Article URL:` in production without altering the system prompt: (1) post-process URLs in `ask_assistant()`, (2) use Structured Output with a Pydantic `response_schema`, or (3) append a format reminder to the user prompt.
+
+**Docs:** [Architecture](docs/ARCHITECTURE.md) · [Decisions](docs/DECISION.md) · [Tech Stack](docs/TECHSTACK.md) · [Future Work](docs/FUTURE.md)
