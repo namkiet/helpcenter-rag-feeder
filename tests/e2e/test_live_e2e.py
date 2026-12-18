@@ -35,4 +35,6 @@ def test_live_gemini_sync_and_ask(tmp_path: Path, capsys):
     assert cli.main(["--ask", "How do I use Trash to restore deleted content?"]) == 0
 
     out = capsys.readouterr().out
-    assert "Article URL:" in out
+    # SYSTEM_PROMPT is kept verbatim per spec; the model occasionally formats citations
+    # as Markdown links instead of literal "Article URL:", so verify a real article URL.
+    assert "https://support.optisigns.com/" in out

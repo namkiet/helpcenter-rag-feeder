@@ -61,3 +61,7 @@ Each scraped article is saved as `<slug>.md` with a metadata header (`Title`, `A
 Query: `python main.py --ask "How do I add a YouTube video?"`
 
 ![OptiBot Assistant answering "How do I add a YouTube video?" with cited Article URL](docs/assistant-screenshot.png)
+
+## Citation Format Note
+
+`SYSTEM_PROMPT` is kept verbatim per the spec. In live runs, `gemini-3.5-flash-lite` consistently cites valid `https://support.optisigns.com/...` URLs, though it occasionally formats them as Markdown links instead of a literal `Article URL:` prefix. To strictly enforce `Article URL:` in production without altering the system prompt: (1) post-process URLs in `ask_assistant()`, (2) use Structured Output with a Pydantic `response_schema`, or (3) append a format reminder to the user prompt.

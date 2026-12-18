@@ -10,7 +10,10 @@ from markdownify import MarkdownConverter
 from src.scraper import Article
 
 NOISE_TAGS = ("script", "style", "noscript", "nav", "header", "footer", "aside")
-AD_CLASS_PATTERN = re.compile(r"(nav|menu|sidebar|banner|promo|ad-|ads|cookie)", re.IGNORECASE)
+AD_CLASS_PATTERN = re.compile(
+    r"(?<![a-z0-9])(nav|menu|sidebar|banner|promo|ad|ads|cookie|cookies)(?![a-z0-9])",
+    re.IGNORECASE,
+)
 
 
 class _CleanMarkdownConverter(MarkdownConverter):
